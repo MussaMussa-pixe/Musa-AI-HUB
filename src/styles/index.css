@@ -1,0 +1,37 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  :focus-visible { outline: 2px solid #4CD7F6; outline-offset: 3px; border-radius: 6px; }
+}
+
+@layer components {
+  .material-symbols-outlined {
+    display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+    box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    font-variation-settings: 'FILL' 0, 'wght' 400;
+  }
+  .container-x { @apply mx-auto w-full max-w-7xl px-6; }
+  .section { @apply py-20 md:py-24; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-md px-6 py-3 font-label text-sm font-semibold transition-all duration-150; }
+  .btn-primary { @apply btn bg-electric-blue text-white shadow-lg shadow-electric-blue/30 hover:-translate-y-0.5 hover:bg-[#2a70f5]; }
+  .btn-ghost { @apply btn border border-cyan-glow/40 text-on-navy-deep hover:border-cyan-glow hover:bg-white/5; }
+  .btn-outline { @apply btn border border-light-outline-variant bg-white text-light-on-surface hover:border-electric-blue hover:text-electric-blue; }
+  .eyebrow { @apply font-label text-xs font-semibold uppercase tracking-[.18em] text-cyan-accent; }
+  .field { @apply w-full rounded-md border border-light-outline-variant bg-white px-4 py-3 text-[15px] text-light-on-surface placeholder:text-light-outline transition focus:border-electric-blue focus:outline-none focus:ring-4 focus:ring-electric-blue/15; }
+  .chip { @apply inline-flex items-center rounded-full bg-light-secondary-container px-3 py-1 font-mono text-[11px] text-light-secondary; }
+  .chip-dark { @apply inline-flex items-center rounded-full border border-cyan-glow/25 bg-cyan-glow/10 px-3 py-1 font-mono text-[11px] text-cyan-glow; }
+}
+
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s cubic-bezier(.2,0,0,1), transform .7s cubic-bezier(.2,0,0,1); }
+.reveal.is-visible { opacity: 1; transform: none; }
+.grid-bg {
+  background-image: linear-gradient(rgba(76,215,246,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(76,215,246,.06) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
